@@ -1,0 +1,2 @@
+get_prop(system_app, sys_thermal_profile_prop)
+set_prop(system_app, sys_thermal_profile_prop)
