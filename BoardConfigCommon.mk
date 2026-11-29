@@ -208,6 +208,14 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom
 
+# Recovery allow downgrading / flashing older builds over newer builds without error
+AB_OTA_UPDATER_ALLOW_DOWNGRADE := true
+TARGET_RECOVERY_UPDATER_LIBS +=
+BOARD_OTA_ALLOW_DOWNGRADE := true
+
+# Recovery skip signature verification
+RECOVERY_INSPECT_SIGNATURE := false
+
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true
 
