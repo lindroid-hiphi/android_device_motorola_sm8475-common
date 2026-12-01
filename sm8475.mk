@@ -89,7 +89,7 @@ PRODUCT_PACKAGES_DEBUG += \
     bootctl
 
 # Charger
-WITH_LINEAGE_CHARGER := false
+WITH_LINEAGE_CHARGER := true
 
 # Display
 PRODUCT_PACKAGES += \
@@ -388,6 +388,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 DEVICE_MANIFEST_FILE += device/motorola/sm8475-common/vintf/manifest.xml
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 ifneq ($(TARGET_NO_STRONGBOX),true)
 DEVICE_MANIFEST_FILE += device/motorola/sm8475-common/vintf/manifest_strongbox.xml

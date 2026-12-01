@@ -91,8 +91,8 @@ TARGET_KERNEL_SOURCE := kernel/motorola/sm8475
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/waipio_GKI.config \
-    vendor/ext_config/moto-waipio.config
-
+    vendor/ext_config/moto-waipio.config \
+    vendor/ext_config/moto-waipio-linux.config
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm8475-modules
 
 # Kernel Modules
@@ -206,15 +206,13 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USERIMAGES_USE_EXT4 := false
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom
 
 # Recovery allow downgrading / flashing older builds over newer builds without error
 AB_OTA_UPDATER_ALLOW_DOWNGRADE := true
 TARGET_RECOVERY_UPDATER_LIBS +=
 BOARD_OTA_ALLOW_DOWNGRADE := true
-
-# Recovery skip signature verification
-RECOVERY_INSPECT_SIGNATURE := false
 
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true
